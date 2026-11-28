@@ -4,11 +4,9 @@
   "package": "com.hyfata.najoan.koreanpatch.mixin",
   "refmap": "${mod_id}.refmap.json",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
-    "mods.axiom.EditorUIMixin",
-    "mods.ftb.library.TextBoxMixin"
-  ],
+  "mixins": [],
   "client": [
+    "mods.axiom.EditorUIMixin",
     "mods.bettercommand.AbstractBetterCommandBlockScreenMixin",
     "mods.bettercommand.MultiLineEditBoxMixin",
     "mods.commandblockide.MultilineEditBoxMixin",
@@ -16,9 +14,11 @@
     "mods.commandblockide.indicator.CommandEditorMixin",
     "mods.easy_anvils.FormattableEditBoxMixin",
     "mods.easy_anvils.NameTagEditScreenMixin",
+    "mods.ftb.library.TextBoxMixin",
     "mods.modmenu.ModMenuScreenMixin",
     "mods.rei.OverlaySearchFieldMixin",
-    "mods.xaeros.minimap.GuiAddWaypointMixin"
+    "mods.xaeros.minimap.GuiAddWaypointMixin",
+    "mods.ftb.library.MultilineTextBoxMixin"
   ],
   "server": [],
   "injectors": {
