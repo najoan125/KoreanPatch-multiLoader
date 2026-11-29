@@ -9,10 +9,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
-import net.neoforged.neoforge.client.event.lifecycle.ClientStartedEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 
@@ -23,7 +23,7 @@ public class KoreanPatchNeoForge {
         KoreanPatchClient.init();
         bus.addListener(this::registerKeys);
 
-        registerEvents();
+        registerEvents(bus);
 
         if (Services.PLATFORM.isModLoaded("yet_another_config_lib_v3")) {
             ModLoadingContext.get().registerExtensionPoint(
@@ -32,8 +32,8 @@ public class KoreanPatchNeoForge {
         }
     }
 
-    public void registerEvents() {
-        NeoForge.EVENT_BUS.addListener(KoreanPatchNeoForge::onClientStarted);
+    public void registerEvents(IEventBus bus) {
+        bus.addListener(KoreanPatchNeoForge::onClientStarted);
         NeoForge.EVENT_BUS.addListener(KoreanPatchNeoForge::onClientTick);
         NeoForge.EVENT_BUS.addListener(KoreanPatchNeoForge::afterScreenChange);
     }
@@ -46,8 +46,8 @@ public class KoreanPatchNeoForge {
 	}
 
     @SubscribeEvent
-    public static void onClientStarted(ClientStartedEvent event) {
-        EventListener.onClientStarted();
+    public static void onClientStarted(FMLClientSetupEvent event) {
+        event.enqueueWork(EventListener::onClientStarted);
     }
 
     @SubscribeEvent
