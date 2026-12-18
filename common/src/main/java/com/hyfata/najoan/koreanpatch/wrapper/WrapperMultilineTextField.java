@@ -7,8 +7,8 @@ import com.hyfata.najoan.koreanpatch.mixin.accessor.MultilineTextFieldAccessor;
 import com.hyfata.najoan.koreanpatch.wrapper.handler.IMEWrapperHandler;
 import com.hyfata.najoan.koreanpatch.process.HangulProcessor;
 import com.hyfata.najoan.koreanpatch.util.HangulUtil;
+import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.StringUtil;
 import net.minecraft.util.Mth;
 import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -84,7 +84,7 @@ public class WrapperMultilineTextField implements InterfaceIMEWrapper {
                 GUIStatus.getInstance().shouldApplyInjection() &&
                 LangTypeManager.getInstance().isKorean() &&
                 visible && focused &&
-                StringUtil.isAllowedChatCharacter(chr) &&
+                SharedConstants.isAllowedChatCharacter(chr) &&
                 Character.charCount(chr) == 1;
     }
 
