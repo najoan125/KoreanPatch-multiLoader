@@ -1,11 +1,11 @@
 package com.hyfata.najoan.koreanpatch.mixin.mods.ftb.library;
 
 import com.hyfata.najoan.koreanpatch.wrapper.ftb.library.WrapperFTBTextBox;
-import dev.ftb.mods.ftblibrary.client.gui.input.Key;
-import dev.ftb.mods.ftblibrary.client.gui.widget.Panel;
-import dev.ftb.mods.ftblibrary.client.gui.widget.TextBox;
-import dev.ftb.mods.ftblibrary.client.gui.widget.Widget;
-import net.minecraft.client.input.CharacterEvent;
+import dev.ftb.mods.ftblibrary.ui.Panel;
+import dev.ftb.mods.ftblibrary.ui.TextBox;
+import dev.ftb.mods.ftblibrary.ui.Widget;
+import dev.ftb.mods.ftblibrary.ui.input.Key;
+import dev.ftb.mods.ftblibrary.ui.input.KeyModifiers;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,8 +22,8 @@ public abstract class TextBoxMixin extends Widget {
     }
 
     @Inject(at = {@At(value = "HEAD")}, method = {"charTyped"}, cancellable = true)
-    public void charTyped(CharacterEvent event, CallbackInfoReturnable<Boolean> cir) {
-        koreanPatch$wrapper.charTyped(event, cir, true);
+    public void charTyped(char c, KeyModifiers modifiers, CallbackInfoReturnable<Boolean> cir) {
+        koreanPatch$wrapper.charTyped(c, modifiers.modifiers, cir, true);
     }
 
     @Inject(at = {@At(value = "HEAD")}, method = {"keyPressed"}, cancellable = true)
