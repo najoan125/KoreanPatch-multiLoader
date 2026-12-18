@@ -2,13 +2,13 @@ package com.hyfata.najoan.koreanpatch.mixin.mods.ftb.library;
 
 import com.hyfata.najoan.koreanpatch.mixin.accessor.MultilineTextFieldAccessor;
 import com.hyfata.najoan.koreanpatch.wrapper.WrapperMultilineTextField;
-import dev.ftb.mods.ftblibrary.client.gui.input.Key;
-import dev.ftb.mods.ftblibrary.client.gui.widget.IFocusableWidget;
-import dev.ftb.mods.ftblibrary.client.gui.widget.MultilineTextBox;
-import dev.ftb.mods.ftblibrary.client.gui.widget.Panel;
-import dev.ftb.mods.ftblibrary.client.gui.widget.Widget;
+import dev.ftb.mods.ftblibrary.ui.IFocusableWidget;
+import dev.ftb.mods.ftblibrary.ui.MultilineTextBox;
+import dev.ftb.mods.ftblibrary.ui.Panel;
+import dev.ftb.mods.ftblibrary.ui.Widget;
+import dev.ftb.mods.ftblibrary.ui.input.Key;
+import dev.ftb.mods.ftblibrary.ui.input.KeyModifiers;
 import net.minecraft.client.gui.components.MultilineTextField;
-import net.minecraft.client.input.CharacterEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -41,8 +41,8 @@ public abstract class MultilineTextBoxMixin extends Widget implements IFocusable
     }
 
     @Inject(at = {@At(value = "HEAD")}, method = {"charTyped"}, cancellable = true)
-    public void charTyped(CharacterEvent event, CallbackInfoReturnable<Boolean> cir) {
-        koreanPatch$wrapper.charTyped(event, cir, true, isFocused());
+    public void charTyped(char c, KeyModifiers modifiers, CallbackInfoReturnable<Boolean> cir) {
+        koreanPatch$wrapper.charTyped(c, modifiers.modifiers, cir, true, isFocused());
         if (cir.getReturnValue() != null) {
             recalculateHeight();
         }
@@ -50,7 +50,7 @@ public abstract class MultilineTextBoxMixin extends Widget implements IFocusable
 
     @Inject(at = {@At(value = "HEAD")}, method = {"keyPressed"}, cancellable = true)
     private void keyPressed(Key key, CallbackInfoReturnable<Boolean> cir) {
-        koreanPatch$wrapper.keyPressed(key.event(), cir);
+        koreanPatch$wrapper.keyPressed(key.keyCode, cir);
         if (cir.getReturnValue() != null) {
             recalculateHeight();
         }
