@@ -10,6 +10,7 @@ import com.hyfata.najoan.koreanpatch.wrapper.InterfaceIMEWrapper;
 import com.hyfata.najoan.koreanpatch.wrapper.handler.IMEWrapperHandler;
 import dev.ftb.mods.ftblibrary.ui.TextBox;
 import dev.ftb.mods.ftblibrary.ui.input.Key;
+import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.util.StringUtil;
@@ -85,7 +86,7 @@ public class WrapperFTBTextBox implements InterfaceIMEWrapper {
                 GUIStatus.getInstance().shouldApplyInjection() &&
                 LangTypeManager.getInstance().isKorean() &&
                 isEditable &&
-                StringUtil.isAllowedChatCharacter(chr) &&
+                SharedConstants.isAllowedChatCharacter(chr) &&
                 Character.charCount(chr) == 1;
     }
 
