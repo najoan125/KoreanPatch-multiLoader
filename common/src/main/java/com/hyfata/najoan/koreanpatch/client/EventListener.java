@@ -33,7 +33,7 @@ public class EventListener {
         String[] imeDisabledScreens = {
                 "arm32x.minecraft.commandblockide.client.gui.screen.CommandIDEScreen",
                 "xaero.map.gui.GuiMap",
-                "dev.ftb.mods.ftblibrary.client.gui.widget.ScreenWrapper"
+                "dev.ftb.mods.ftblibrary.ui.ScreenWrapper"
         };
         Class<?>[] imeDisabledClasses = {
                 KeyBindsScreen.class,
