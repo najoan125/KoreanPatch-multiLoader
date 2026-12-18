@@ -21,7 +21,7 @@ public class KoreanPatchNeoForge {
         KoreanPatchClient.init();
         bus.addListener(this::registerKeys);
 
-        registerEvents(bus);
+        registerEvents();
 
         if (Services.PLATFORM.isModLoaded("yet_another_config_lib_v3")) {
             container.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
@@ -32,8 +32,8 @@ public class KoreanPatchNeoForge {
         }
     }
 
-    public void registerEvents(IEventBus bus) {
-        bus.addListener(KoreanPatchNeoForge::onClientStarted);
+    public void registerEvents() {
+        NeoForge.EVENT_BUS.addListener(KoreanPatchNeoForge::onClientStarted);
         NeoForge.EVENT_BUS.addListener(KoreanPatchNeoForge::onClientTick);
         NeoForge.EVENT_BUS.addListener(KoreanPatchNeoForge::afterScreenChange);
     }
