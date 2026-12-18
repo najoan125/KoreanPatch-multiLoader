@@ -8,11 +8,11 @@ import com.hyfata.najoan.koreanpatch.process.keyboard.KeyboardLayout;
 import com.hyfata.najoan.koreanpatch.util.HangulUtil;
 import com.hyfata.najoan.koreanpatch.wrapper.InterfaceIMEWrapper;
 import com.hyfata.najoan.koreanpatch.wrapper.handler.IMEWrapperHandler;
-import dev.ftb.mods.ftblibrary.client.gui.input.Key;
-import dev.ftb.mods.ftblibrary.client.gui.widget.TextBox;
+import dev.ftb.mods.ftblibrary.ui.TextBox;
+import dev.ftb.mods.ftblibrary.ui.input.Key;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.util.StringUtil;
 import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -68,7 +68,7 @@ public class WrapperFTBTextBox implements InterfaceIMEWrapper {
         Minecraft client = Minecraft.getInstance();
         if (client.screen != null &&
                 GUIStatus.getInstance().shouldApplyInjection() &&
-                key.event().key() == GLFW.GLFW_KEY_BACKSPACE) {
+                key.keyCode == GLFW.GLFW_KEY_BACKSPACE) {
             return onBackspaceKeyPressed();
         }
         return false;
@@ -80,21 +80,17 @@ public class WrapperFTBTextBox implements InterfaceIMEWrapper {
         }
     }
 
-    private boolean validateCharTyped(CharacterEvent event, boolean isEditable) {
-        char chr = (char) event.codepoint();
+    private boolean validateCharTyped(char chr, boolean isEditable) {
         return Minecraft.getInstance().screen != null &&
                 GUIStatus.getInstance().shouldApplyInjection() &&
                 LangTypeManager.getInstance().isKorean() &&
                 isEditable &&
-                event.isAllowedChatCharacter() &&
+                StringUtil.isAllowedChatCharacter(chr) &&
                 Character.charCount(chr) == 1;
     }
 
-    public void charTyped(CharacterEvent charEvent, CallbackInfoReturnable<Boolean> cir, boolean isEditable) {
-        char chr = (char) charEvent.codepoint();
-        int modifiers = charEvent.modifiers();
-
-        if (!validateCharTyped(charEvent, isEditable)) {
+    public void charTyped(char chr, int modifiers, CallbackInfoReturnable<Boolean> cir, boolean isEditable) {
+        if (!validateCharTyped(chr, isEditable)) {
             return;
         }
 

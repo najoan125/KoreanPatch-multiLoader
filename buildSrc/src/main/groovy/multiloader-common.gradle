@@ -69,6 +69,17 @@ repositories {
             includeGroupAndSubgroups "dev.ftb"
         }
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Siphalor's Maven"
+                url = uri("https://maven.siphalor.de/")
+            }
+        }
+        filter {
+            includeGroupAndSubgroups "de.siphalor"
+        }
+    }
 }
 
 // Declare capabilities on the outgoing configurations.
