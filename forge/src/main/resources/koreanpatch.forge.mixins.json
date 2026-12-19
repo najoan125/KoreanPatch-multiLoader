@@ -7,10 +7,8 @@
   "client": [
     "mods.easy_anvils.FormattableEditBoxMixin",
     "mods.easy_anvils.NameTagEditScreenMixin",
-    "mods.ftb.library.TextBoxMixin",
     "mods.rei.OverlaySearchFieldMixin",
-    "mods.xaeros.minimap.GuiAddWaypointMixin",
-    "mods.ftb.library.MultilineTextBoxMixin"
+    "mods.xaeros.minimap.GuiAddWaypointMixin"
   ],
   "server": [],
   "injectors": {
