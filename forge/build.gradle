@@ -77,6 +77,7 @@ dependencies {
     compileOnly "maven.modrinth:xaeros-minimap:${project.xaeros_minimap_forge}"
     compileOnly "maven.modrinth:xaeros-world-map:${project.xaeros_world_map_forge}"
     compileOnly "maven.modrinth:rei:${project.rei_forge}"
+    compileOnly "dev.ftb.mods:ftb-library-forge:${project.ftblib_forge}"
 }
 
 publishing {
