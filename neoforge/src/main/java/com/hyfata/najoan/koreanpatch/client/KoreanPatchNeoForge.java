@@ -7,10 +7,11 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.ConfigScreenHandler;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.client.event.lifecycle.ClientStartedEvent;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.TickEvent;
 
@@ -21,7 +22,7 @@ public class KoreanPatchNeoForge {
         KoreanPatchClient.init();
         bus.addListener(this::registerKeys);
 
-        registerEvents(bus);
+        registerEvents();
 
         if (Services.PLATFORM.isModLoaded("yet_another_config_lib_v3")) {
             container.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
@@ -32,8 +33,8 @@ public class KoreanPatchNeoForge {
         }
     }
 
-    public void registerEvents(IEventBus bus) {
-        bus.addListener(KoreanPatchNeoForge::onClientStarted);
+    public void registerEvents() {
+        NeoForge.EVENT_BUS.addListener(KoreanPatchNeoForge::onClientStarted);
         NeoForge.EVENT_BUS.addListener(KoreanPatchNeoForge::onClientTick);
         NeoForge.EVENT_BUS.addListener(KoreanPatchNeoForge::afterScreenChange);
     }
@@ -46,7 +47,7 @@ public class KoreanPatchNeoForge {
 	}
 
     @SubscribeEvent
-    public static void onClientStarted(FMLClientSetupEvent event) {
+    public static void onClientStarted(ClientStartedEvent event) {
         EventListener.onClientStarted();
     }
 
