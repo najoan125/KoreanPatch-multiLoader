@@ -2,7 +2,6 @@ package com.hyfata.najoan.koreanpatch.mixin.mods.ftb.library;
 
 import com.hyfata.najoan.koreanpatch.mixin.accessor.MultilineTextFieldAccessor;
 import com.hyfata.najoan.koreanpatch.wrapper.WrapperMultilineTextField;
-import dev.ftb.mods.ftblibrary.ui.IFocusableWidget;
 import dev.ftb.mods.ftblibrary.ui.MultilineTextBox;
 import dev.ftb.mods.ftblibrary.ui.Panel;
 import dev.ftb.mods.ftblibrary.ui.Widget;
@@ -18,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(MultilineTextBox.class)
-public abstract class MultilineTextBoxMixin extends Widget implements IFocusableWidget {
+public abstract class MultilineTextBoxMixin extends Widget {
     @Shadow(remap = false)
     private MultilineTextField textField;
 
