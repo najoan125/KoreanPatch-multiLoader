@@ -16,8 +16,7 @@
     "mods.ftb.library.TextBoxMixin",
     "mods.modmenu.ModMenuScreenMixin",
     "mods.rei.OverlaySearchFieldMixin",
-    "mods.xaeros.minimap.GuiAddWaypointMixin",
-    "mods.ftb.library.MultilineTextBoxMixin"
+    "mods.xaeros.minimap.GuiAddWaypointMixin"
   ],
   "server": [],
   "injectors": {
