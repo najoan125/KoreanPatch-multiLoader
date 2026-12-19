@@ -27,20 +27,20 @@ public class WrapperFTBTextBox implements InterfaceIMEWrapper {
 
     @Override
     public int getCursor() {
-        return accessor.getCursorPos();
+        return accessor.getCursorPosition();
     }
 
     @Override
     public void writeText(String str) {
-        accessor.insertText(str);
+        accessor.writeText(str);
         updateScreen();
     }
 
     @Override
     public void modifyText(String str) {
-        int cursorPosition = accessor.getCursorPos();
+        int cursorPosition = accessor.getCursorPosition();
         accessor.setSelectionPos(cursorPosition - 1);
-        accessor.insertText(str);
+        accessor.writeText(str);
     }
 
     private void updateScreen() {
@@ -57,7 +57,7 @@ public class WrapperFTBTextBox implements InterfaceIMEWrapper {
             return false;
         }
 
-        int cursorPosition = accessor.getCursorPos();
+        int cursorPosition = accessor.getCursorPosition();
         return IMEWrapperHandler.onBackspaceKeyPressed(this, cursorPosition, accessor.getText());
     }
 
